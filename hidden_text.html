@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>選択するとリンクが見えるページ</title>
+  <style>
+    body {
+      margin: 40px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", Arial, sans-serif;
+      color: #000000;
+      background: #ffffff;
+      height: 100vh;
+      position: relative;
+    }
+    .reveal {
+      color: transparent;
+      text-decoration-color: transparent;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .reveal::selection { color: #2f6fff; background: #cfe0ff; }
+    .reveal::-moz-selection { color: #2f6fff; background: #cfe0ff; }
+
+    /* 秘密のリンクを右下に固定配置 */
+    .secret-link {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <p>何もないよ<span aria-hidden="true">。</span></p>
+
+  <!-- 右下に配置された秘密のリンク -->
+  <a class="reveal secret-link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" rel="noopener noreferrer">見つかっちゃった</a>
+</body>
+</html>
